@@ -1,6 +1,6 @@
 # TJentic standards
 
-Standards for developing TJentic's own repositories, such as `tjentic`, `tjshell` and `voice`, published as the `tjentic` plugin for Claude Code and Codex. Only those repositories select it. TJ itself works without it and never names it.
+Standards for developing TJentic's own repositories, such as `tjentic`, `tjshell` and `voice`, published as the `tjentic` plugin for Claude Code and Codex.
 
 ```mermaid
 ---
@@ -61,6 +61,8 @@ moves = [
 </details>
 
 ## Using the standards
+
+Only TJentic's own repositories select the plugin. TJ itself works without it and never names it.
 
 Each standard lives in full in the skill that applies it, so invoking the skill loads the whole rule.
 
