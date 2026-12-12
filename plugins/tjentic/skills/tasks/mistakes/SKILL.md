@@ -19,10 +19,10 @@ Find the evidence here:
 
 - **Claude Code**: the transcript is `projects/<folder>/<session>.jsonl` under `CLAUDE_CONFIG_DIR`, normally `~/.claude`, and a subagent's is `projects/<folder>/<session>/subagents/agent-<id>.jsonl`. Its `skill_listing` attachment lists the skills offered. A `tool_use` named `Skill`, or the user's `<command-name>/<plugin>:<skill></command-name>`, loads one.
 - **Codex**: the rollout is under `$CODEX_HOME/sessions/`, normally `~/.codex`. Its developer instructions list the skills offered; a read of a `SKILL.md` loads one.
-- **Rule as loaded**: quote the skill's text from the session itself, Claude's `Skill` result with its base folder or the `SKILL.md` Codex read. Without it, take the plugin's pin from the `tjentic/marketplace` manifests' history at the session's start, not from `tj selection`.
+- **Rule as loaded**: quote the skill's text from the session itself, Claude's `Skill` result with its base folder or the `SKILL.md` Codex read. Without it, read the copy the session used: under TJ, the plugin at the pin the `tjentic/marketplace` manifests held at the session's start, not today's `tj selection`; in a plain session, the client's installed copy.
 - **Launch**: for a running session, `ps -o args= -p <pid>` shows Claude's `--plugin-dir` folders or Codex's `-c` settings. `tj report` lists the errors TJ recorded, with their session.
 
-A gap in Claude Code or Codex that TJ could close is TJ's: fix it in TJ, not through the client's vendor. Fix a TJ cause now, or record it with `tj item create` from a `tjentic/tjentic` checkout. Add the mistake as an acceptance case to that item, and to the design or plan step that gives TJ that control.
+A gap in Claude Code or Codex that TJ could close is TJ's: fix it in TJ, not through the client's vendor. Fix a TJ cause now, or record it with `tj item create` from a `tjentic/tjentic` checkout. Add the mistake as an acceptance case to the fix's test or the item, and to the design or plan step that gives TJ that control.
 
 ## Check
 
