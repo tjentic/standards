@@ -15,14 +15,14 @@ flowchart TB
         plugin["tjentic plugin"]:::inside
         ci["Plugin check"]:::inside
     end
-    marketplace["tjentic/marketplace"]:::outside
+    marketplace["tommystandards/marketplace"]:::outside
     repos[("TJentic's repositories")]:::outside
     clients["Claude Code and Codex"]:::outside
 
     maintainer -->|"1 writes a skill"| plugin
     ci -->|"2 checks it"| plugin
     marketplace -->|"3 pins a commit"| plugin
-    repos -->|"4 select<br>tjentic@tjentic"| marketplace
+    repos -->|"4 select<br>tjentic@tommystandards"| marketplace
     clients -->|"5 load its skills"| plugin
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
@@ -46,14 +46,14 @@ name = "tjentic-standards"
 inside.plugin = { name = "tjentic plugin" }
 inside.ci = { name = "Plugin check" }
 outside.maintainer = { name = "Maintainer", kind = "person" }
-outside.marketplace = { name = "tjentic/marketplace" }
+outside.marketplace = { name = "tommystandards/marketplace" }
 outside.repos = { name = "TJentic's repositories", kind = "store" }
 outside.clients = { name = "Claude Code and Codex" }
 moves = [
     { source = "maintainer", target = "plugin", what = "writes a skill", detail = "A maintainer adds or changes a skill under plugins/tjentic/" },
     { source = "ci", target = "plugin", what = "checks it", detail = "plugin-template's check runs on every pull request" },
     { source = "marketplace", target = "plugin", what = "pins a commit", detail = "The marketplace pins the commit every session installs" },
-    { source = "repos", target = "marketplace", what = "select tjentic@tjentic", detail = "Only TJentic's own repositories select the plugin, in their client settings" },
+    { source = "repos", target = "marketplace", what = "select tjentic@tommystandards", detail = "Only TJentic's own repositories select the plugin, in their client settings" },
     { source = "clients", target = "plugin", what = "load its skills", detail = "Claude Code and Codex, plain or under tj, load the pinned skills in those repositories" },
 ]
 ```
@@ -72,11 +72,11 @@ Each standard lives in full in the skill that applies it, so invoking the skill 
 
 ### Load the standards in an agent session
 
-Every tjentic plugin is installed from one marketplace, `tjentic/marketplace`, as `<name>@tjentic`, at the commit it pins. This repository publishes no marketplace of its own. Once `tjentic` is listed in the marketplace's [`plugins.toml`](https://github.com/tjentic/marketplace/blob/main/plugins.toml), a TJentic repository selects it with `repo-standards apply . --select tjentic` from [plugin-template](https://github.com/tjentic/plugin-template#set-up-a-repository), and every `tj claude` or `tj codex` session there loads it.
+Every tommystandards plugin is installed from one marketplace, `tommystandards/marketplace`, as `<name>@tommystandards`, at the commit it pins. This repository publishes no marketplace of its own. Once `tjentic` is listed in the marketplace's [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml), a TJentic repository selects it with `repo-standards apply . --select tjentic` from [plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository), and every `tj claude` or `tj codex` session there loads it.
 
 ## Layout
 
-The one plugin, `tjentic`, lives at `plugins/tjentic/` and keeps its skills in `skills/conventions/<name>/SKILL.md` and `skills/tasks/<name>/SKILL.md`. Both manifests, `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, list the folders it uses. [plugin-template](https://github.com/tjentic/plugin-template#how-a-publisher-is-laid-out) documents the structure and checks it in CI.
+The one plugin, `tjentic`, lives at `plugins/tjentic/` and keeps its skills in `skills/conventions/<name>/SKILL.md` and `skills/tasks/<name>/SKILL.md`. Both manifests, `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, list the folders it uses. [plugin-template](https://github.com/tommystandards/plugin-template#how-a-publisher-is-laid-out) documents the structure and checks it in CI.
 
 ## Contributing
 
