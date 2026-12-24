@@ -10,7 +10,7 @@ Owns where a feature, rule, skill, fix or note goes.
 Before writing it, ask these in order and stop at the first yes. On a yes to question 3, also ask what TJentic needs beyond the general rule, and put that in a skill of this plugin that applies the general one by name, as `tjentic:upgrades` does `dev:workarounds`. State the home and the question that chose it in one line, unasked.
 
 1. **Can code produce or check its one right result?** TJ's code in [tjentic/tjentic](https://github.com/tjentic/tjentic), a repository's own CI when it concerns only that repository, or a publisher's own checker when it tests a rule that publisher owns.
-2. **Is it only about developing TJentic, whoever works there: a judgement, what TJentic or one of its concepts is, or a fact about its codebase that an agent got wrong?** A skill of this plugin. Any other account of how the code works goes in that repository's `docs/`. When it holds in only one TJentic repository, the skill's description and rule name that repository.
+2. **Is it only about developing TJentic, whoever works there: a judgement, what TJentic or one of its concepts is, or a fact about its codebase that an agent got wrong?** A skill of this plugin. When it holds in only one TJentic repository, the skill's description and rule name that repository. Any other account of how the code works goes in its repository's `docs/`.
 3. **Is it a judgement that holds in any repository, whoever works there?** The tommystandards publisher that owns its subject, as `template:plugin-scope` says.
 4. **Is it only about one user?** That user's personal publisher.
 
