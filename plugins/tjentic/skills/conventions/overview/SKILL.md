@@ -21,7 +21,7 @@ Not all of this is built. Read the code or `docs/` before saying that TJ does so
 
 - TJ owns sessions, lanes, delegation, merging, pins and reloads. Publishers own their rules. The marketplace a repository declares lists the plugins and their pins. Each repository chooses its plugins, tracker and merge authority.
 - TJ works in any repository, with any standards or none, and its code, messages and docs name no particular one.
-- TJ never hooks into a client, types into its composer, gives agents a bot identity, approves on the developer's behalf, has a pin moved by hand, or merges without the repository's grant and its passed checks.
+- TJ uses a hook inside a client only as a last resort, as [tjentic:clients](../clients/SKILL.md) says. It never types into a client's composer, gives agents a bot identity, approves on the developer's behalf, has a pin moved by hand, or merges without the repository's grant and its passed checks.
 - An agent either can do a thing or it can't: what it may not do, TJ makes impossible. A rule asking agents not to do it only stands in until TJ's code ships.
 - Before proposing or writing a feature, rule, skill, fix or note, ask whether code can produce or check its one right result. If so its home is code, not a skill. [tjentic:placement](../placement/SKILL.md) decides the rest.
 
