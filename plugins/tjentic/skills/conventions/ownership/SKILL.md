@@ -7,7 +7,8 @@ description: Use when pushing to, editing, commenting on, rebasing, merging, clo
 
 Owns what a session leaves alone because another session owns it.
 
-- Before touching a branch, pull request, design or issue you didn't start, find its owner: `tj item list` names the session on this machine that owns each open item. Work it names no owner for isn't free, since its session may be on another machine or hold no item: change it only when Tommy asked for that. Give every subagent the same rule.
+- Before touching a branch, pull request, design or issue you didn't start, find its owner: `tj item list` names the session on this machine that owns each open item. Give every subagent the same rule.
+- An open item with no owner is free to take, and a comment that records a fault, a decision or an acceptance case may go on any item. A branch, pull request or design with no owner found isn't free, since its session may be on another machine or hold no item: change it only when Tommy asked for that.
 - When another session owns it, change nothing there, even when its fault blocks your work, and don't offer Tommy the change as an option. Record the fault as an item with that session as its `owner`, which tells it, name the owner to Tommy, and go back to your own goal.
 - Leave every other session, its tab and its `tj` processes running. A session is active while it has work left, not only while it replies. When one is in the way, such as by holding a lock, name it to Tommy. Close one only when he asks for that and it has no work left.
 
@@ -19,4 +20,4 @@ Do: file the fault with that session as owner, tell Tommy, and go on with what t
 
 ## Check
 
-Check that every branch, pull request, design and issue you or a subagent changed is this session's own or one Tommy asked it to change, that each fault found in another's work is an item its owner was given and Tommy was told of, and that no session, tab or `tj` process with work left was ended.
+Check that every branch, pull request, design and issue you or a subagent changed, beyond a comment recording something on an item, is this session's own or one Tommy asked it to change, that each fault found in another's work is an item its owner was given and Tommy was told of, and that no session, tab or `tj` process with work left was ended.

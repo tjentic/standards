@@ -31,7 +31,7 @@ Find the evidence here:
 - **Rule as loaded**: quote the skill's text from the session itself: for an always-on skill, the session's instructions; in Claude, the message after the `Skill` call or command that opens `Base directory for this skill:`; in Codex, the `SKILL.md` it read or the body it inserted. Without it, read the copy the session used: under TJ, the plugin at the pin the `tommystandards/marketplace` manifests held at the session's start, not today's `tj selection`; in a plain session, the client's installed copy.
 - **Launch**: for a running session, `ps -o args= -p <pid>` shows Claude's `--plugin-dir` folders or Codex's `-c` settings. `tj report` lists the errors TJ recorded, with their session.
 
-A gap in Claude Code or Codex that TJ could close is TJ's: fix it in TJ, not through the client's vendor. Record a TJ cause with `tj item create` from a `tjentic/tjentic` checkout, and fix it in the current work only when that work needs it or the user asks. Add the mistake as an acceptance case to the item, and to the design or plan step that gives TJ that control.
+A gap in Claude Code or Codex that TJ could close is TJ's: fix it in TJ, not through the client's vendor. Record a TJ cause with `tj item create` from a `tjentic/tjentic` checkout, and fix it in the current work only when that work needs it or the user asks. Add the mistake as an acceptance case to the item, and to the design or plan step that gives TJ that control, or tell the session that owns that design, as [tjentic:ownership](../../conventions/ownership/SKILL.md) says.
 
 ## Check
 
