@@ -1,0 +1,18 @@
+{
+  "extraKnownMarketplaces": {
+    "tommystandards": {
+      "source": {
+        "source": "github",
+        "repo": "tommystandards/marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "agent@tommystandards": true,
+    "design@tommystandards": true,
+    "dev@tommystandards": true,
+    "documentation@tommystandards": true,
+    "github@tommystandards": true,
+    "template@tommystandards": true
+  }
+}

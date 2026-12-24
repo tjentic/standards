@@ -1,0 +1,13 @@
+name: Plugin
+on: [push, pull_request, merge_group]
+permissions:
+  contents: read
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # tjentic/renovate-config moves this pin only while it carries no version comment.
+      - uses: tommystandards/plugin-template@15dfb69248be773633f1895a14d96ecdd2938874
