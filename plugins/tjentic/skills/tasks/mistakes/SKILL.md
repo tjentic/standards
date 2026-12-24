@@ -7,11 +7,11 @@ description: Use when handling a mistake an agent working on TJentic made, one y
 
 Apply `agent:mistakes`, and trace the mistake to one or more of these three, each with its own home for the fix:
 
-- **TJentic defect:** TJ could have prevented it. Fix TJ's code, through an item in [tjentic/tjentic](https://github.com/tjentic/tjentic/issues).
+- **TJentic defect:** TJ could have prevented it. Fix TJ's code, through an item in [tjentic/tjentic](https://github.com/tjentic/tjentic/issues), or the CI or checker that [tjentic:placement](../../conventions/placement/SKILL.md) gives the step to.
 - **Skill defect:** a tommystandards skill is wrong, unclear or not opened. Fix it in its publisher.
 - **Misunderstanding of TJentic:** the agent had a concept, the codebase or one of Tommy's decisions wrong. Add or correct a skill of this plugin.
 
-When Tommy says a mistake can never happen again, or points out one about TJentic, write or correct its rule now, in the skill [tjentic:placement](../../conventions/placement/SKILL.md) gives. Where code could stop the mistake too, also file the item, and leave the code for that item's own turn.
+When Tommy points out a mistake in work on TJentic, such as by saying it can never happen again, write or correct its rule now, in the skill [tjentic:placement](../../conventions/placement/SKILL.md) gives. Where code could stop the mistake too, also file the item, and leave the code for that item's own turn unless the current work needs it or he asks for it now.
 
 Collect each cause's evidence from the transcript of the agent that took the mistaken step, a subagent's own where a subagent took it, before naming the cause. When a clear rule reached the agent and it wasn't followed, say so plainly, as `agent:mistakes` does, and look for the TJ check that would have stopped it.
 
@@ -35,4 +35,4 @@ A gap in Claude Code or Codex that TJ could close is TJ's: fix it in TJ, not thr
 
 ## Check
 
-Check that each cause is one of the three, or an agent error said plainly, and has its evidence from the transcript of the agent that made the mistake, its launch or its selection, that each fix went to the owner the table names with its regression check where one fits, that every TJ cause is recorded in `tjentic/tjentic` with its acceptance case and the rule its code replaces, and that a mistake Tommy said can never happen again has its skill rule in this change.
+Check that each cause is one of the three, a failed part another owner fixes or an agent error said plainly, and has its evidence from the transcript of the agent that made the mistake, its launch or its selection, that each fix went to the owner the table names with its regression check where one fits, that every TJ cause is recorded in `tjentic/tjentic` with its acceptance case and the rule its code replaces, and that a mistake Tommy pointed out has its skill rule now.

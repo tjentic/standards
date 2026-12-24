@@ -13,13 +13,17 @@ Owns how TJentic uses TJ Agents, the tooling it replaces.
 - Refactor code that moves to the repository's selected standards in the same change.
 - Leave behind its hooks, injected environment, bot identity, `gh` and `git` wrappers, `tj approve`, configuration and data. Agents use the developer's own `gh` login, and a repository's settings live in `.tjentic/`. TJentic's own `tj approve` is separate, and only the developer approves with it.
 - Flag a leftover TJ Agents command, skill or path for removal, naming its file, instead of following or repairing it.
-- Delete this skill in the change that removes the last TJ Agents code.
+- Delete this skill once no TJ Agents code is left.
 
 ```text
 Porting the session reader:
 keep      the transcript formats it handles, and their tests
 redesign  its module layout and errors, to the selected Rust standards
 retire    its session hooks
+
+Asked to carry over "copy a module unchanged, then refactor it":
+Instead of: a reworded version of the rule.
+Answer: "Not carried over: the vision says legacy code is a reference, not a template", with the link.
 ```
 
 ## Check

@@ -15,7 +15,7 @@ Before writing it, ask these in order and stop at the first yes. State the home 
 4. **Is it only about one user?** That user's personal publisher.
 
 - Split what mixes both: the fixed step goes in code, and only the judgement in a skill.
-- When code should do it and doesn't yet, record it as an item in the repository that should. Write a rule to stand in for that code only for a mistake about TJentic that Tommy points out: put it in a skill of this plugin, name the rule on the item, and delete it in the change that ships the code.
+- When code should do it and doesn't yet, record it as an item in the repository that should. Write a rule to stand in for that code only for a mistake Tommy points out in work on TJentic: put it where questions 2 to 4 say, name it on the item, and delete it once the code ships, before the item closes.
 - When the request names a different home, say which question decides otherwise and where it goes instead, before writing anything there.
 - `AGENTS.md`, `CLAUDE.md` and agent memory are never the home. Question 2 takes a TJentic rule that `template:plugin-scope` would put in a project's `AGENTS.md`.
 
