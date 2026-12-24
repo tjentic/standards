@@ -1,6 +1,6 @@
 ---
 name: clients
-description: Use when designing, writing or reviewing how TJ launches, configures, drives or reads Claude Code or Codex, such as plugins, hooks, environment variables, settings, tools or terminal input, or working around something a client can't do.
+description: Use when designing, writing or reviewing how TJ launches, configures, drives or reads Claude Code or Codex, such as plugins, hooks, environment variables, settings, tools, terminal input or another client feature, or working around something a client can't do.
 ---
 
 # Client control

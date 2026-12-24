@@ -1,6 +1,6 @@
 ---
 name: mistakes
-description: Use when handling a mistake in agent work on a TJentic repository, one the user points out or one you find, such as a skipped standard, a wrong lane or a step done by hand, to find whether a skill, its loading or a missing TJ check caused it.
+description: Use when handling a mistake in agent work on a TJentic repository, one the user points out or one you find, such as a skipped standard, a wrong lane, a step done by hand or another slip, to find whether a skill, its loading or a missing TJ check caused it.
 ---
 
 # Mistakes in TJentic development
@@ -13,7 +13,7 @@ Apply `agent:mistakes`, splitting its skill defect, agent error and tool gap int
 | **Misread**: the skill reached the agent and its text allows the reading taken | The skill's text in the session's instructions, its `Skill` call, its `SKILL.md` read or the user's command for it, and the sentence that allows both readings | Reword that sentence so it allows one reading | A fresh session given the same task follows the rule |
 | **Not invoked**: the skill was listed but not loaded before the mistaken step | Its entry in the session's skill listing, and before that step none of its text in the session's instructions and no `Skill` call, `SKILL.md` read or user command for it | Rewrite its description from the missed moment, as `template:writing` says | A fresh session doing an ordinary task in that moment loads it, as `template:new-skill` tests |
 | **Never reached**: the agent was never offered the skill | No listing entry or instructions text for it; the launch arguments where they survive; the repository's selection on the session's branch; the plugin's manifests and the marketplace's listing and pin as they stood at the session's start | Fix whichever failed: TJ's loading in `tjentic/tjentic`, the repository's selection, the publisher's manifests, or the marketplace's listing or pin | Where the fix lives: a TJ test that a session launched there is offered the skill, the plugin checker or `marketplace verify` |
-| **Deterministic**: the step has one right result that code can produce or check | The step, and why no judgement chooses its result | Make code perform or enforce it, TJ's or a repository's CI as [tjentic:placement](../../conventions/placement/SKILL.md) decides. Drop the step from rules only TJentic's repositories load, and word a shared publisher's rule so the agent's tooling may perform it | The test or CI check of that enforcement |
+| **Deterministic**: the step has one right result that code can produce or check | The step, and why no judgement chooses its result | Make code perform or enforce it, in the home [tjentic:placement](../../conventions/placement/SKILL.md)'s first question gives. Keep an existing rule until that code ships, then drop the step from rules only TJentic's repositories load, and word a shared publisher's rule so the agent's tooling may perform it | The test or CI check of that enforcement |
 
 Find the evidence here:
 
