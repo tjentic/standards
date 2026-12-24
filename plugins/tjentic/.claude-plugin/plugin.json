@@ -6,6 +6,7 @@
     "name": "Tommy Seery"
   },
   "skills": [
+    "./skills/conventions/",
     "./skills/tasks/"
   ]
 }

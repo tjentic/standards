@@ -11,7 +11,7 @@ config:
 ---
 flowchart TB
     maintainer(["Maintainer"]):::outside
-    subgraph boundary["tjentic-standards"]
+    subgraph boundary["standards"]
         plugin["tjentic plugin"]:::inside
         ci["Plugin check"]:::inside
     end
@@ -42,7 +42,7 @@ flowchart TB
 
 ```toml
 kind = "boundary"
-name = "tjentic-standards"
+name = "standards"
 inside.plugin = { name = "tjentic plugin" }
 inside.ci = { name = "Plugin check" }
 outside.maintainer = { name = "Maintainer", kind = "person" }
@@ -68,6 +68,10 @@ Each standard lives in full in the skill that applies it, so invoking the skill 
 
 | Skill | What it covers |
 | --- | --- |
+| [`tjentic:overview`](plugins/tjentic/skills/conventions/overview/SKILL.md) | Convention, always on under TJ: what TJentic is, who owns what and what it never does |
+| [`tjentic:placement`](plugins/tjentic/skills/conventions/placement/SKILL.md) | Convention: whether a feature, rule, skill, fix or note goes in TJ's code, CI, this plugin or another publisher |
+| [`tjentic:clients`](plugins/tjentic/skills/conventions/clients/SKILL.md) | Convention: controlling Claude Code and Codex from outside, and recording what a client doesn't offer |
+| [`tjentic:legacy`](plugins/tjentic/skills/conventions/legacy/SKILL.md) | Convention: using TJ Agents as a reference, and what to leave behind |
 | [`tjentic:mistakes`](plugins/tjentic/skills/tasks/mistakes/SKILL.md) | Task: tracing a mistake in TJentic development to a skill's rule, its wording, its description, its loading or a step TJ should enforce, and routing each fix |
 
 ### Load the standards in an agent session
