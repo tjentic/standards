@@ -1,0 +1,22 @@
+---
+name: ownership
+description: Use when pushing to, editing, commenting on or taking over a branch, pull request, design or issue this session didn't start, fixing a fault in `tj review`, CI, TJ's store or anything else that blocks your work, closing a tab or ending a process.
+---
+
+# Work another session owns
+
+Owns what a session leaves alone because another session owns it.
+
+- Before touching a branch, pull request, design or issue you didn't start, find its owner: `tj item list` names the session on this machine that owns each open item. Give every subagent the same rule.
+- When another session owns it, change nothing there, even when its fault blocks your work, and don't offer Tommy the change as an option. Record the fault as an item with that session as its `owner`, which tells it, name the owner to Tommy, and go back to your own goal.
+- Leave every other session, its tab and its `tj` processes running. A session is active while it has work left, not only while it replies. When one is in the way, such as by holding a lock, name it to Tommy. Close one only when he asks for that and it has no work left.
+
+```text
+`tj review` fails on a store fault, and an open design by another session covers the store.
+Instead of: pushing a fix to that design's branch, or closing the tabs that hold the store.
+Do: file the fault with that session as owner, tell Tommy, and go on with what the fault doesn't stop.
+```
+
+## Check
+
+Check that every branch, pull request, design and issue you or a subagent changed is this session's own, that each fault found in another's work is an item its owner was given and Tommy was told of, and that no session, tab or `tj` process with work left was ended.

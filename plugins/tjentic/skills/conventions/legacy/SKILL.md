@@ -1,6 +1,6 @@
 ---
 name: legacy
-description: Use when porting, rebuilding or reviewing anything TJ Agents did, reading or copying its code, or meeting a TJ Agents command, skill, path or setting, such as .agents/repository.json, in a TJentic repository.
+description: Use when porting, rebuilding or reviewing anything TJ Agents did, reading or copying its code, or meeting a TJ Agents command, skill, rule, path or setting, such as .agents/repository.json, in a TJentic repository.
 ---
 
 # TJ Agents code
@@ -9,9 +9,11 @@ Owns how TJentic uses TJ Agents, the tooling it replaces.
 
 - Treat its code as a reference, not a template. Before rebuilding a capability, read its behaviour, tests, research and incidents, and keep what they proved.
 - Decide for each part, its structure as well as its behaviour, whether to keep, redesign or retire it, and state each decision in the design or pull request.
+- Treat a rule, design or citation whose only source is TJ Agents as unproven. Keep it only where the vision or Tommy's decisions agree, and list it for him where neither settles it.
 - Refactor code that moves to the repository's selected standards in the same change.
 - Leave behind its hooks, injected environment, bot identity, `gh` and `git` wrappers, `tj approve`, configuration and data. Agents use the developer's own `gh` login, and a repository's settings live in `.tjentic/`. TJentic's own `tj approve` is separate, and only the developer approves with it.
 - Flag a leftover TJ Agents command, skill or path for removal, naming its file, instead of following or repairing it.
+- Delete this skill in the change that removes the last TJ Agents code.
 
 ```text
 Porting the session reader:
@@ -22,4 +24,4 @@ retire    its session hooks
 
 ## Check
 
-Check that each ported part has a stated keep, redesign or retire decision covering its structure, that moved code meets the selected standards in this change, and that every TJ Agents leftover met was flagged and none was followed.
+Check that each ported part has a stated keep, redesign or retire decision covering its structure, that no rule was kept on TJ Agents' word alone, that moved code meets the selected standards in this change, and that every TJ Agents leftover met was flagged and none was followed.
