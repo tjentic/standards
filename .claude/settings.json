@@ -13,6 +13,7 @@
     "dev@tommystandards": true,
     "documentation@tommystandards": true,
     "github@tommystandards": true,
-    "template@tommystandards": true
+    "template@tommystandards": true,
+    "tjentic@tommystandards": true
   }
 }

@@ -7,7 +7,7 @@ description: Use when proposing, adding, moving or reviewing a feature, rule, sk
 
 Owns where a feature, rule, skill, fix or note goes.
 
-Before writing it, ask these in order and stop at the first yes. State the home and the question that chose it in one line, unasked.
+Before writing it, ask these in order and stop at the first yes. On a yes to question 3, also ask what TJentic needs beyond the general rule, and put that in a skill of this plugin that applies the general one by name, as `tjentic:upgrades` does `dev:workarounds`. State the home and the question that chose it in one line, unasked.
 
 1. **Can code produce or check its one right result?** TJ's code in [tjentic/tjentic](https://github.com/tjentic/tjentic), a repository's own CI when it concerns only that repository, or a publisher's own checker when it tests a rule that publisher owns.
 2. **Is it only about developing TJentic, whoever works there: a judgement, or what TJentic or one of its concepts is?** A skill of this plugin. When it holds in only one TJentic repository, the skill's description and rule name that repository.
@@ -32,4 +32,4 @@ Before writing it, ask these in order and stop at the first yes. State the home 
 
 ## Check
 
-Check that the home and its question were stated before anything was written, that no earlier question also answers yes, that nothing with one right result was left to an instruction file or memory, and that each skill rule standing in for code is named on the item for that code.
+Check that the home and its question were stated before anything was written, that no earlier question also answers yes, that a yes to question 3 came with what TJentic needs beyond the general rule, that nothing with one right result was left to an instruction file or memory, and that each skill rule standing in for code is named on the item for that code.
