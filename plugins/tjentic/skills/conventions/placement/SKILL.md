@@ -30,4 +30,4 @@ Before writing it, ask these in order and stop at the first yes. On a yes to que
 
 ## Check
 
-Check that the home and its question were stated before anything was written, that no earlier question also answers yes, and that nothing with one right result was left to a skill, an instruction file or memory.
+Check that the home and its question were stated before anything was written, that no earlier question also answers yes, that a yes to question 3 came with what TJentic needs beyond the general rule, and that nothing with one right result was left to a skill, an instruction file or memory.
