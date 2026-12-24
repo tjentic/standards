@@ -1,6 +1,6 @@
 ---
 name: mistakes
-description: Use when handling a mistake in agent work on a TJentic repository, one the user points out or one you find, such as a skipped standard, a wrong lane, a step done by hand or another slip, to find whether a skill, its loading or a missing TJ check caused it.
+description: Use when handling a mistake in agent work on a TJentic repository, one the user points out or one you find, such as a skipped standard, a wrong lane or another slip, to find whether a skill, its loading or a missing TJ check caused it.
 ---
 
 # Mistakes in TJentic development
