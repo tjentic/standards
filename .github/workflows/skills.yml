@@ -10,4 +10,4 @@ jobs:
         with:
           persist-credentials: false
       # tjentic/renovate-config moves this pin only while it carries no version comment.
-      - uses: tommystandards/plugin-template@30cec4b0ae08b6db6479ccfd80c402e1254bf0db
+      - uses: tommystandards/plugin-template@ef1032ebabc8be84419945ad38ce1f77f585fd48
