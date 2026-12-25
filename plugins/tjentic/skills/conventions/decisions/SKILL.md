@@ -7,7 +7,7 @@ description: Use when designing or changing how TJentic works, acting on a revie
 
 Owns where Tommy's decisions about TJentic are, what outranks what, and how a new one is recorded. `design:preflight` owns building to an accepted design.
 
-- Before proposing, changing or asking how something in TJentic works, look for his decision on it: the [vision](https://github.com/tjentic/tjentic/blob/main/VISION.md), the requirements and designs in `designs/`, then the comments on the item and its pull requests. Build to it, citing its date and link, and ask him only what none of them settles.
+- Before proposing, changing or asking how something in TJentic works, look for his decision on it: the skills of this plugin, the accepted requirements and designs in tjentic/tjentic's `designs/`, then the comments on the item and its pull requests. Its `docs/` say how TJ works now and its migration plan what is done and next; neither decides anything. Build to it, citing its date and link, and ask him only what none of them settles.
 - Keep to his decision when a review finding, a brief, a plan or your own judgement asks for something else, and answer with the decision. Changing it takes his yes first.
 - A decision still holds when the page around it was dropped and the decision kept, and when nothing uses yet what it keeps.
 - When you bring him a new decision beside one he has made, say first that the earlier one stands and what the new one adds.
