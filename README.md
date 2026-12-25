@@ -74,6 +74,7 @@ Each standard lives in full in the skill that applies it, so invoking the skill 
 | [`tjentic:ownership`](plugins/tjentic/skills/conventions/ownership/SKILL.md) | Convention: leaving alone the branches, pull requests, designs, tabs and processes another session owns |
 | [`tjentic:placement`](plugins/tjentic/skills/conventions/placement/SKILL.md) | Convention: whether a feature, rule, skill, fix or note goes in TJ's code, CI, this plugin or another publisher |
 | [`tjentic:clients`](plugins/tjentic/skills/conventions/clients/SKILL.md) | Convention: controlling Claude Code and Codex from outside, with a hook only as a last resort, and recording what a client doesn't offer |
+| [`tjentic:layout`](plugins/tjentic/skills/conventions/layout/SKILL.md) | Convention: where new code goes in tjentic/tjentic's `src/`, and what differs between agents, terminals and apps |
 | [`tjentic:upgrades`](plugins/tjentic/skills/conventions/upgrades/SKILL.md) | Convention: checking a new Claude Code or Codex version against what TJ works around, and telling the user what can go |
 | [`tjentic:legacy`](plugins/tjentic/skills/conventions/legacy/SKILL.md) | Convention: using TJ Agents as a reference, and what to leave behind |
 | [`tjentic:mistakes`](plugins/tjentic/skills/tasks/mistakes/SKILL.md) | Task: tracing a mistake in TJentic development to a TJentic defect, a skill defect or a misunderstanding of TJentic, and routing each fix |
