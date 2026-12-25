@@ -11,7 +11,7 @@ Owns what each of TJentic's concepts is and how they fit together.
 
 - **Session:** one Claude or Codex conversation, opened with `tj claude` or `tj codex` and reopened with `tj recover`, never with the client's own command.
 - **Work item:** an issue in the tracker the repository selects, GitHub Issues or another. Any session can create or take one, however the session was started. One session owns it and its work stays in that session, whose tab or thread has a name starting with the item.
-- **Separate work:** work unrelated to the item. It has its own delivery and its own back and forth with Tommy, so it goes to a tab or thread of its own. Everything related to the item stays in the item's session, which may give part of it, such as research, to a subagent. A session whose context is full is compacted and keeps its item.
+- **Separate work:** work unrelated to the item, or filed as an item of its own. It has its own delivery and its own back and forth with Tommy, so it goes to a tab or thread of its own. Everything else related to the item stays in the item's session, which may give part of it, such as research, to a subagent. A session whose context is full is compacted and keeps its item.
 - **Owner:** the one session that an item, its branch, pull request, design and tab belong to. Find it before changing, closing or deleting any of them, and leave another session's alone, as [tjentic:ownership](../ownership/SKILL.md) says.
 - **Handoff:** a new tab with a prompt, or a new thread in an app that has those, and nothing more. What a session may own, do or be checked for is the same whether a handoff or a person started it.
 - **Check:** belongs to the work item, so it runs for whichever session takes the item.
@@ -29,4 +29,4 @@ Write: the check runs when a session takes a work item, however the session star
 
 ## Check
 
-Check that nothing depends on a handoff having started the session, that work went to a new tab or thread only when it was unrelated to the item, that each check hangs on the work item, that priority holds back only work needing the broken part, and that no skill was called live for a session not started or reopened since it was merged, selected and pinned.
+Check that nothing depends on a handoff having started the session, that work went to a new tab or thread only when it was unrelated to the item or an item of its own, that each check hangs on the work item, that priority holds back only work needing the broken part, and that no skill was called live for a session not started or reopened since it was merged, selected and pinned.
