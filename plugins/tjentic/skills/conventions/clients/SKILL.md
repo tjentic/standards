@@ -1,6 +1,8 @@
 ---
 name: clients
 description: Use when designing, writing or reviewing how TJ launches, configures, drives or reads Claude Code or Codex, such as plugins, hooks, environment variables, settings, terminal input or other features, or working around something a client can't do.
+metadata:
+  covers-files: ["src/agents/**"]
 ---
 
 # Client control
