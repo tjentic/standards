@@ -16,8 +16,10 @@ Owns what each of TJentic's concepts is and how they fit together.
 - **Handoff:** a new tab with a prompt, or a new thread in an app that has those, and nothing more. What a session may own, do or be checked for is the same whether a handoff or a person started it.
 - **Check:** belongs to the work item, so it runs for whichever session takes the item.
 - **Priority:** P1, P2 or P3. A more important item that breaks a part holds back only work that needs that part, counting the parts the repository's `needs` lists for all its work. Unrelated work goes ahead.
-- **Lane:** the capability a piece of work needs, which TJ turns into a model and effort. At a usage limit, the next best model takes that one run, and the lane's `[lanes]` settings stay as they are.
-- **Loading:** a session has the plugins its own repository, and the person's settings for that clone, selected, at the marketplace's pins, when it started. A skill merged, selected or pinned later reaches the next session, or this one once `tj recover` reopens it, so call it live only for those.
+- **Lane:** the capability a piece of work needs, which TJ turns into a model and effort. TJ asks the agent to judge it each time it would start work, before anything starts, with the skill the repository names in `[lanes]`. The agent answers with a lane and a place.
+- **Place:** who does the judged work: `here`, this conversation, restarted on the lane's model between turns; `agents:l1` to `agents:l6`, a subagent TJ runs for a self-contained part; or `tab`, a new session. A subagent or a tab can start as a fork, a copy of the conversation, which never takes its items.
+- **Usage limit:** the next best model takes that one run, and the lane's `[lanes]` settings stay as they are.
+- **Loading:** a session has the plugins its own repository, and the person's settings for that clone, selected, at the marketplace's pins, when it started. A skill merged, selected or pinned later reaches the next session, or this one once `tj restart` or `tj recover` opens it again, so call it live only for those.
 
 Where TJ's code or docs contradict one of these, build on the concept and tell Tommy. Where an accepted design does, ask him which holds before building on either.
 
@@ -29,4 +31,4 @@ Write: the check runs when a session takes a work item, however the session star
 
 ## Check
 
-Check that nothing depends on a handoff having started the session, that work went to a new tab or thread only when it was unrelated to the item or an item of its own, that each check hangs on the work item, that priority holds back only work needing the broken part, and that no skill was called live for a session not started or reopened since it was merged, selected and pinned.
+Check that nothing depends on a handoff having started the session, that work went to a new tab or thread only when it was unrelated to the item or an item of its own, that each check hangs on the work item, that priority holds back only work needing the broken part, and that no skill was called live for a session not started or opened again since it was merged, selected and pinned.
