@@ -1,6 +1,6 @@
 ---
 name: layout
-description: Use when designing, writing, moving or reviewing Rust code in tjentic/tjentic, such as a new file, module, command or feature, a match on Client, or anything that differs between Claude, Codex or another agent, or between terminals or apps, to put it in its place.
+description: Use when designing, writing, moving or reviewing Rust code in tjentic/tjentic, such as a new file, module or command, a match on Client, or anything that differs between agents such as Claude and Codex, terminals or apps, to put it in its place.
 ---
 
 # Layout of tjentic/tjentic
