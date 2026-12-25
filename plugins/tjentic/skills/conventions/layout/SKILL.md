@@ -10,6 +10,7 @@ Owns where code goes in the `src/` of [tjentic/tjentic](https://github.com/tjent
 - Follow the accepted [file layout](https://github.com/tjentic/tjentic/blob/main/designs/anywhere/design.md#6-file-layout). Give a feature its own file or folder, with the code every agent shares flat in it, and add `claude.rs` or `codex.rs` there only for what that agent does differently.
 - Put what is about one agent as a whole, such as starting it or speaking its protocol, in `agents/<agent>/`, and what only one terminal or app does in its own file in `terminal/` or `app/`.
 - Keep a file in `cli/` to reading its arguments and printing the result. Its work goes in the library, beside what it works on, and takes plain values.
+- Make each rule TJ holds sessions to a gate: a key of the `[gates]` table, and a file of that name in `gates/` that gives what breaks the rule to `Mode::hold`. Ask it on every route to the step, instead of writing a check into one command.
 
 Until the rest of this layout lands ([#592](https://github.com/tjentic/tjentic/issues/592), being built in [#749](https://github.com/tjentic/tjentic/pull/749)):
 
@@ -26,4 +27,4 @@ reached through `Driver`, and a `cli/usage.rs` that only prints.
 
 ## Check
 
-Check that each new file is where the accepted layout has it, that a file for one agent, terminal or app holds only what differs there, that `cli/` holds only arguments and printing, and that no new code outside an agent's own files branches on which agent it is, moves existing code, or replaces `Client`, `Family` or today's settings, before the rest of the layout lands.
+Check that each new file is where the accepted layout has it, that a file for one agent, terminal or app holds only what differs there, that `cli/` holds only arguments and printing, that each rule TJ holds sessions to is a gate asked on every route to its step, and that no new code outside an agent's own files branches on which agent it is, moves existing code, or replaces `Client`, `Family` or today's settings, before the rest of the layout lands.
