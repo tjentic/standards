@@ -62,11 +62,13 @@ moves = [
 
 ## Load the standards in an agent session
 
+Codex reads the repository's [plugin selection](https://github.com/tjentic/tjentic/blob/main/docs/project-standards/README.md#what-a-session-loads) only in a trusted folder. This applies whether you start Codex directly or through TJentic.
+
 **Without TJentic**, run `claude` or `codex` in a TJentic repository with `tjentic@tommystandards` installed and selected. See the [marketplace installation guide](https://github.com/tommystandards/marketplace#install-a-plugin) for the client commands. Codex needs the plugin's dependencies installed separately, `design@tommystandards` and `dev@tommystandards`.
 
 **With TJentic**, the runtime for coding agents, [install its `tj` command](https://github.com/tjentic/tjentic/blob/main/docs/sessions/README.md#install-tjentic).
 
-Run `tj selection` in a TJentic repository to see the commit pinned for `tjentic@tommystandards`. Start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand. [Codex needs to trust the folder](https://github.com/tjentic/tjentic/blob/main/docs/project-standards/README.md#what-a-session-loads) to load the selection.
+Run `tj selection` in a TJentic repository to see the commit pinned for `tjentic@tommystandards`. Start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand.
 
 To add the plugin to another TJentic repository, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` there. This selects the plugin for both clients. The [marketplace](https://github.com/tommystandards/marketplace) lists it in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
 
