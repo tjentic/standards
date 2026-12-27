@@ -28,7 +28,7 @@ flowchart TB
     tj -->|"6 gets pinned copy"| plugin
     tj -->|"7 supplies plugins<br>and skills"| clients
     clients -->|"8 opens project"| repo
-    clients -->|"9 can load<br>skills directly"| plugin
+    clients -->|"9 loads skills<br>without TJentic"| plugin
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
@@ -68,7 +68,7 @@ moves = [
     { source = "tj", target = "plugin", what = "gets pinned copy", detail = "When this plugin is selected, TJentic prepares a copy of it at the pinned commit" },
     { source = "tj", target = "clients", what = "supplies plugins and skills", detail = "TJentic supplies the selected plugins at their pinned commits. Each project gets its own choice of skills" },
     { source = "clients", target = "repo", what = "opens project", detail = "The client opens in your project directory" },
-    { source = "clients", target = "plugin", what = "can load skills directly", detail = "Without TJentic, either client can install the plugin from the marketplace and load its skills" },
+    { source = "clients", target = "plugin", what = "loads skills without TJentic", detail = "Without TJentic, either client can install the plugin from the marketplace and load its skills" },
 ]
 ```
 
@@ -84,7 +84,7 @@ Codex reads the repository's [plugin selection](https://github.com/tjentic/tjent
 
 Run `tj selection` in your project to see its plugins and their pinned commits. If your project selects `tjentic@tommystandards`, start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand.
 
-When setting up a repository for TJentic development, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` in the project directory. This selects the plugin for both clients. Other projects choose the plugins that apply to them. The [marketplace](https://github.com/tommystandards/marketplace) lists it in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
+When setting up a repository for TJentic development, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` in the project directory. This selects the plugin for both clients. The [marketplace](https://github.com/tommystandards/marketplace) lists the `tjentic` plugin in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
 
 ## What the runtime adds
 
