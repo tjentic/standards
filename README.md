@@ -62,7 +62,9 @@ moves = [
 
 ## Load the standards in an agent session
 
-You can use these skills directly in Claude Code and Codex. To use them with TJentic, the runtime for coding agents, [install its `tj` command](https://github.com/tjentic/tjentic/blob/main/docs/sessions/README.md#install-tjentic).
+**Without TJentic**, run `claude` or `codex` in a TJentic repository with `tjentic@tommystandards` installed and selected. See the [marketplace installation guide](https://github.com/tommystandards/marketplace#install-a-plugin) for the client commands. Codex needs the plugin's dependencies installed separately, `design@tommystandards` and `dev@tommystandards`.
+
+**With TJentic**, the runtime for coding agents, [install its `tj` command](https://github.com/tjentic/tjentic/blob/main/docs/sessions/README.md#install-tjentic).
 
 Run `tj selection` in a TJentic repository to see the commit pinned for `tjentic@tommystandards`. Start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand. [Codex needs to trust the folder](https://github.com/tjentic/tjentic/blob/main/docs/project-standards/README.md#what-a-session-loads) to load the selection.
 
