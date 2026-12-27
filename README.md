@@ -1,6 +1,6 @@
 # TJentic standards
 
-Standards for developing TJentic's own repositories, such as `tjentic`, `tjshell` and `voice`, published as the `tjentic` plugin for Claude Code and Codex.
+The `tjentic` plugin gives Claude Code and Codex the shared principles for developing [TJentic](https://github.com/tjentic/tjentic) across its repositories, including `tjentic`, `tjshell` and `voice`.
 
 ```mermaid
 ---
@@ -20,10 +20,10 @@ flowchart TB
     clients["Claude Code and Codex"]:::outside
 
     maintainer -->|"1 writes a skill"| plugin
-    ci -->|"2 checks it"| plugin
+    ci -->|"2 checks the plugin"| plugin
     marketplace -->|"3 pins a commit"| plugin
     repos -->|"4 select<br>tjentic@tommystandards"| marketplace
-    clients -->|"5 load its skills"| plugin
+    clients -->|"5 load the skills"| plugin
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
@@ -33,9 +33,9 @@ flowchart TB
 | --- | --- |
 | 1 | A maintainer adds or changes a skill under plugins/tjentic/ |
 | 2 | plugin-template's check runs on every pull request |
-| 3 | The marketplace pins the commit every session installs |
+| 3 | The marketplace records which commit of the plugin to use |
 | 4 | Only TJentic's own repositories select the plugin, in their client settings |
-| 5 | Claude Code and Codex, plain or under tj, load the pinned skills in those repositories |
+| 5 | Claude Code and Codex can load the skills directly. In managed sessions TJ supplies the pinned version |
 
 <details>
 <summary>Diagram spec</summary>
@@ -51,20 +51,30 @@ outside.repos = { name = "TJentic's repositories", kind = "store" }
 outside.clients = { name = "Claude Code and Codex" }
 moves = [
     { source = "maintainer", target = "plugin", what = "writes a skill", detail = "A maintainer adds or changes a skill under plugins/tjentic/" },
-    { source = "ci", target = "plugin", what = "checks it", detail = "plugin-template's check runs on every pull request" },
-    { source = "marketplace", target = "plugin", what = "pins a commit", detail = "The marketplace pins the commit every session installs" },
+    { source = "ci", target = "plugin", what = "checks the plugin", detail = "plugin-template's check runs on every pull request" },
+    { source = "marketplace", target = "plugin", what = "pins a commit", detail = "The marketplace records which commit of the plugin to use" },
     { source = "repos", target = "marketplace", what = "select tjentic@tommystandards", detail = "Only TJentic's own repositories select the plugin, in their client settings" },
-    { source = "clients", target = "plugin", what = "load its skills", detail = "Claude Code and Codex, plain or under tj, load the pinned skills in those repositories" },
+    { source = "clients", target = "plugin", what = "load the skills", detail = "Claude Code and Codex can load the skills directly. In managed sessions TJ supplies the pinned version" },
 ]
 ```
 
 </details>
 
+## Start here
+
+Read [the overview](plugins/tjentic/skills/conventions/overview/SKILL.md) for what TJentic does and [placement](plugins/tjentic/skills/conventions/placement/SKILL.md) for how contributors decide what belongs in a skill, the runtime or a check.
+
+TJentic is a runtime for coding agents. It keeps track of work across sessions and enforces engineering rules while you use Claude Code or Codex in a terminal, editor or app such as T3 Code. **This repository publishes the skills for building that runtime.** Each repository chooses its own standards, and TJ can run with no standards selected.
+
+## Why some rules need code
+
+An AI agent's judgement is non-deterministic. A skill can guide a contributor deciding whether to keep, redesign or retire a feature from [TJ Agents](plugins/tjentic/skills/conventions/legacy/SKILL.md). TJ can load that skill, but it can't guarantee the agent will follow it.
+
+Where the result is deterministic, code can enforce it. For example, a contributor decides what a new skill should teach. An automated check on every pull request rejects a skill with a missing description. If code could prevent a recurring mistake, the missing check is a gap in the software.
+
 ## Using the standards
 
-Only TJentic's own repositories select the plugin. TJ itself works without it and never names it.
-
-Each standard lives in full in the skill that applies it, so invoking the skill loads the whole rule.
+The skills here are the source of the contributor principles shared across TJentic's repositories. Each skill contains its full rule. In a managed session with this plugin selected, TJ includes the overview and concepts from the start. The agent can load the other skills as it needs them.
 
 | Skill | What it covers |
 | --- | --- |
@@ -81,7 +91,9 @@ Each standard lives in full in the skill that applies it, so invoking the skill 
 
 ### Load the standards in an agent session
 
-Every tommystandards plugin is installed from one marketplace, `tommystandards/marketplace`, as `<name>@tommystandards`, at the commit it pins. This repository publishes no marketplace of its own. Once `tjentic` is listed in the marketplace's [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml), a TJentic repository selects it with `repo-standards apply . --select tjentic` from [plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository), and every `tj claude` or `tj codex` session there loads it.
+The [marketplace](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) pins a commit of this plugin as `tjentic@tommystandards`. This repository publishes no marketplace of its own.
+
+With [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) installed, run `repo-standards apply . --select tjentic` in a TJentic repository to select the plugin for both clients. Run `tj selection` to see the pinned commit, then start `tj claude` or `tj codex`. The skills also work in the native clients without TJ.
 
 ## Layout
 
