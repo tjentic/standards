@@ -62,19 +62,23 @@ moves = [
 
 ## Load the standards in an agent session
 
-In a TJentic repository, run `tj selection` to see the commit selected for `tjentic@tommystandards`. Start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand.
+You can use these skills directly in Claude Code and Codex. To use them with TJentic, the runtime for coding agents, [install its `tj` command](https://github.com/tjentic/tjentic/blob/main/docs/sessions/README.md#install-tjentic).
+
+Run `tj selection` in a TJentic repository to see the commit pinned for `tjentic@tommystandards`. Start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand. [Codex needs to trust the folder](https://github.com/tjentic/tjentic/blob/main/docs/project-standards/README.md#what-a-session-loads) to load the selection.
 
 To add the plugin to another TJentic repository, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` there. This selects the plugin for both clients. The [marketplace](https://github.com/tommystandards/marketplace) lists it in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
 
 ## What the runtime adds
 
-[TJentic](https://github.com/tjentic/tjentic) (`tj`) keeps track of work across sessions so agents don't have to remember every step. When you start a client through `tj`, a repository can, for example, [prevent one session from taking another's work](https://github.com/tjentic/tjentic/blob/main/docs/items/README.md#keep-an-item-with-its-owner). You keep using your terminal, editor or an app such as T3 Code.
+TJentic keeps track of work across sessions so agents don't have to remember every step. When you start a client through `tj`, a repository can, for example, [prevent one session from taking another's work](https://github.com/tjentic/tjentic/blob/main/docs/items/README.md#keep-an-item-with-its-owner).
 
-Each repository chooses its own standards. TJentic runs with no standards selected, and these skills also work in Claude Code and Codex without TJentic.
+Today you start these sessions in a terminal. [Support for chats started by an editor or an app such as T3 Code](https://github.com/tjentic/tjentic/blob/main/designs/anywhere/requirements.md) is planned.
+
+Each repository chooses its own standards. TJentic can run with no standards selected.
 
 ## Why some rules need code
 
-An AI agent's judgement is non-deterministic. Deciding what a skill should teach takes judgement. Loading the skill gives the agent that guidance, but can't guarantee it will follow it.
+Deciding what a skill should teach takes judgement. AI agents are non-deterministic, so two agents can read the same skill and reach different conclusions. TJentic can load the guidance, but it can't guarantee an agent will follow it.
 
 Checking whether a skill has a description is deterministic. This repository's automated check rejects a missing description on every pull request. The [placement skill](plugins/tjentic/skills/conventions/placement/SKILL.md) explains how contributors decide which checks belong in the runtime, a repository's CI or a publisher's own tools.
 
