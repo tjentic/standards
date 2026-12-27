@@ -16,17 +16,19 @@ flowchart TB
         ci["Plugin check"]:::inside
     end
     marketplace["Plugin marketplace"]:::outside
-    repo[("Any repository")]:::outside
     tj["TJentic runtime"]:::outside
+    repo[("Any repository")]:::outside
     clients["Claude Code or Codex"]:::outside
 
-    maintainer -->|"1 writes a skill"| plugin
-    ci -->|"2 checks the plugin"| plugin
+    maintainer -->|"1 writes skills"| plugin
+    ci -->|"2 checks skills"| plugin
     marketplace -->|"3 pins a commit"| plugin
-    repo -->|"4 selects plugins"| marketplace
-    tj -->|"5 reads plugin<br>choices"| repo
-    tj -->|"6 looks up pins"| marketplace
-    tj -->|"7 supplies<br>selected skills"| clients
+    tj -->|"4 reads plugin<br>choices"| repo
+    tj -->|"5 looks up pins"| marketplace
+    tj -->|"6 gets pinned copy"| plugin
+    tj -->|"7 supplies plugins<br>and skills"| clients
+    clients -->|"8 opens project"| repo
+    clients -->|"9 can load<br>skills directly"| plugin
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
@@ -34,13 +36,15 @@ flowchart TB
 
 | # | What moves |
 | --- | --- |
-| 1 | A maintainer writes a skill for developing TJentic under &grave;plugins/tjentic/&grave; |
+| 1 | A maintainer writes a skill for developing TJentic under plugins/tjentic/ |
 | 2 | The plugin-template check runs on every pull request |
-| 3 | The marketplace pins a version of each plugin it lists, including this one |
-| 4 | Each project selects its own plugins in &grave;.claude/settings.json&grave; and &grave;.codex/config.toml&grave;, or selects none |
-| 5 | TJentic reads the project settings. In this example the project selects &grave;tjentic@tommystandards&grave; |
-| 6 | TJentic looks up the selected plugin in the tommystandards marketplace |
-| 7 | TJentic supplies the skills from the pinned plugin. A project that selects different plugins gets different skills |
+| 3 | The marketplace pins a commit for each plugin it lists, including this one |
+| 4 | TJentic reads the plugins chosen in .claude/settings.json and .codex/config.toml. In this example the TJentic codebase selects tjentic@tommystandards |
+| 5 | TJentic looks up the selected plugin in the tommystandards marketplace |
+| 6 | When this plugin is selected, TJentic prepares a copy of it at the pinned commit |
+| 7 | TJentic supplies the selected plugins at their pinned commits. Each project gets its own choice of skills |
+| 8 | The client opens in your project directory |
+| 9 | Without TJentic, either client can install the plugin from the marketplace and load its skills |
 
 <details>
 <summary>Diagram spec</summary>
@@ -56,13 +60,15 @@ outside.repo = { name = "Any repository", kind = "store" }
 outside.tj = { name = "TJentic runtime" }
 outside.clients = { name = "Claude Code or Codex" }
 moves = [
-    { source = "maintainer", target = "plugin", what = "writes a skill", detail = "A maintainer writes a skill for developing TJentic under `plugins/tjentic/`" },
-    { source = "ci", target = "plugin", what = "checks the plugin", detail = "The plugin-template check runs on every pull request" },
-    { source = "marketplace", target = "plugin", what = "pins a commit", detail = "The marketplace pins a version of each plugin it lists, including this one" },
-    { source = "repo", target = "marketplace", what = "selects plugins", detail = "Each project selects its own plugins in `.claude/settings.json` and `.codex/config.toml`, or selects none" },
-    { source = "tj", target = "repo", what = "reads plugin choices", detail = "TJentic reads the project settings. In this example the project selects `tjentic@tommystandards`" },
+    { source = "maintainer", target = "plugin", what = "writes skills", detail = "A maintainer writes a skill for developing TJentic under plugins/tjentic/" },
+    { source = "ci", target = "plugin", what = "checks skills", detail = "The plugin-template check runs on every pull request" },
+    { source = "marketplace", target = "plugin", what = "pins a commit", detail = "The marketplace pins a commit for each plugin it lists, including this one" },
+    { source = "tj", target = "repo", what = "reads plugin choices", detail = "TJentic reads the plugins chosen in .claude/settings.json and .codex/config.toml. In this example the TJentic codebase selects tjentic@tommystandards" },
     { source = "tj", target = "marketplace", what = "looks up pins", detail = "TJentic looks up the selected plugin in the tommystandards marketplace" },
-    { source = "tj", target = "clients", what = "supplies selected skills", detail = "TJentic supplies the skills from the pinned plugin. A project that selects different plugins gets different skills" },
+    { source = "tj", target = "plugin", what = "gets pinned copy", detail = "When this plugin is selected, TJentic prepares a copy of it at the pinned commit" },
+    { source = "tj", target = "clients", what = "supplies plugins and skills", detail = "TJentic supplies the selected plugins at their pinned commits. Each project gets its own choice of skills" },
+    { source = "clients", target = "repo", what = "opens project", detail = "The client opens in your project directory" },
+    { source = "clients", target = "plugin", what = "can load skills directly", detail = "Without TJentic, either client can install the plugin from the marketplace and load its skills" },
 ]
 ```
 
@@ -78,7 +84,7 @@ Codex reads the repository's [plugin selection](https://github.com/tjentic/tjent
 
 Run `tj selection` in your project to see its plugins and their pinned commits. If your project selects `tjentic@tommystandards`, start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand.
 
-To select the skills for developing TJentic, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` in the project directory. This selects the plugin for both clients. The [marketplace](https://github.com/tommystandards/marketplace) lists it in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
+When setting up a repository for TJentic development, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` in the project directory. This selects the plugin for both clients. Other projects choose the plugins that apply to them. The [marketplace](https://github.com/tommystandards/marketplace) lists it in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
 
 ## What the runtime adds
 
@@ -96,7 +102,7 @@ Checking whether a skill has a description is deterministic. This repository's a
 
 ## Using the standards
 
-The `tjentic` plugin is one example. It contains the shared principles for developing TJentic, including `tjentic`, `tjshell` and `voice`. Each skill contains its full rule.
+Any repository can use TJentic to load its chosen standards. The `tjentic` plugin contains the contributor principles for developing TJentic itself. Its repositories include `tjentic`, `tjshell` and `voice`. Each skill contains its full rule.
 
 | Skill | What it covers |
 | --- | --- |
