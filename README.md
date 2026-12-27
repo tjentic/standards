@@ -35,7 +35,7 @@ flowchart TB
 | 2 | plugin-template's check runs on every pull request |
 | 3 | The marketplace records which commit of the plugin to use |
 | 4 | Only TJentic's own repositories select the plugin, in their client settings |
-| 5 | Claude Code and Codex can load the skills directly. In managed sessions TJ supplies the pinned version |
+| 5 | Claude Code and Codex install the plugin at the marketplace pin. When you start a session through TJentic, it supplies its own copy at that pin |
 
 <details>
 <summary>Diagram spec</summary>
@@ -54,27 +54,33 @@ moves = [
     { source = "ci", target = "plugin", what = "checks the plugin", detail = "plugin-template's check runs on every pull request" },
     { source = "marketplace", target = "plugin", what = "pins a commit", detail = "The marketplace records which commit of the plugin to use" },
     { source = "repos", target = "marketplace", what = "select tjentic@tommystandards", detail = "Only TJentic's own repositories select the plugin, in their client settings" },
-    { source = "clients", target = "plugin", what = "load the skills", detail = "Claude Code and Codex can load the skills directly. In managed sessions TJ supplies the pinned version" },
+    { source = "clients", target = "plugin", what = "load the skills", detail = "Claude Code and Codex install the plugin at the marketplace pin. When you start a session through TJentic, it supplies its own copy at that pin" },
 ]
 ```
 
 </details>
 
-## Start here
+## Load the standards in an agent session
 
-Read [the overview](plugins/tjentic/skills/conventions/overview/SKILL.md) for what TJentic does and [placement](plugins/tjentic/skills/conventions/placement/SKILL.md) for how contributors decide what belongs in a skill, the runtime or a check.
+In a TJentic repository, run `tj selection` to see the commit selected for `tjentic@tommystandards`. Start `tj claude` or `tj codex` to open the client with the [overview](plugins/tjentic/skills/conventions/overview/SKILL.md) and [concepts](plugins/tjentic/skills/conventions/concepts/SKILL.md) already in its instructions. Other skills are available on demand.
 
-TJentic is a runtime for coding agents. It keeps track of work across sessions and enforces engineering rules while you use Claude Code or Codex in a terminal, editor or app such as T3 Code. **This repository publishes the skills for building that runtime.** Each repository chooses its own standards, and TJ can run with no standards selected.
+To add the plugin to another TJentic repository, install [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) and run `repo-standards apply . --select tjentic` there. This selects the plugin for both clients. The [marketplace](https://github.com/tommystandards/marketplace) lists it in [`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) and pins the same commit in both client manifests.
+
+## What the runtime adds
+
+[TJentic](https://github.com/tjentic/tjentic) (`tj`) keeps track of work across sessions so agents don't have to remember every step. When you start a client through `tj`, a repository can, for example, [prevent one session from taking another's work](https://github.com/tjentic/tjentic/blob/main/docs/items/README.md#keep-an-item-with-its-owner). You keep using your terminal, editor or an app such as T3 Code.
+
+Each repository chooses its own standards. TJentic runs with no standards selected, and these skills also work in Claude Code and Codex without TJentic.
 
 ## Why some rules need code
 
-An AI agent's judgement is non-deterministic. A skill can guide a contributor deciding whether to keep, redesign or retire a feature from [TJ Agents](plugins/tjentic/skills/conventions/legacy/SKILL.md). TJ can load that skill, but it can't guarantee the agent will follow it.
+An AI agent's judgement is non-deterministic. Deciding what a skill should teach takes judgement. Loading the skill gives the agent that guidance, but can't guarantee it will follow it.
 
-Where the result is deterministic, code can enforce it. For example, a contributor decides what a new skill should teach. An automated check on every pull request rejects a skill with a missing description. If code could prevent a recurring mistake, the missing check is a gap in the software.
+Checking whether a skill has a description is deterministic. This repository's automated check rejects a missing description on every pull request. The [placement skill](plugins/tjentic/skills/conventions/placement/SKILL.md) explains how contributors decide which checks belong in the runtime, a repository's CI or a publisher's own tools.
 
 ## Using the standards
 
-The skills here are the source of the contributor principles shared across TJentic's repositories. Each skill contains its full rule. In a managed session with this plugin selected, TJ includes the overview and concepts from the start. The agent can load the other skills as it needs them.
+The skills here are the source of the contributor principles shared across TJentic's repositories. Each skill contains its full rule.
 
 | Skill | What it covers |
 | --- | --- |
@@ -88,12 +94,6 @@ The skills here are the source of the contributor principles shared across TJent
 | [`tjentic:upgrades`](plugins/tjentic/skills/conventions/upgrades/SKILL.md) | Convention: checking a new Claude Code or Codex version against what TJ works around, and telling the user what can go |
 | [`tjentic:legacy`](plugins/tjentic/skills/conventions/legacy/SKILL.md) | Convention: using TJ Agents as a reference, and what to leave behind |
 | [`tjentic:mistakes`](plugins/tjentic/skills/tasks/mistakes/SKILL.md) | Task: tracing a mistake in TJentic development to a TJentic defect, a skill defect or a misunderstanding of TJentic, and routing each fix |
-
-### Load the standards in an agent session
-
-The [marketplace](https://github.com/tommystandards/marketplace/blob/main/plugins.toml) pins a commit of this plugin as `tjentic@tommystandards`. This repository publishes no marketplace of its own.
-
-With [`repo-standards` from plugin-template](https://github.com/tommystandards/plugin-template#set-up-a-repository) installed, run `repo-standards apply . --select tjentic` in a TJentic repository to select the plugin for both clients. Run `tj selection` to see the pinned commit, then start `tj claude` or `tj codex`. The skills also work in the native clients without TJ.
 
 ## Layout
 
