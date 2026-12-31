@@ -10,7 +10,7 @@ Owns where code goes in the `src/` of [tjentic/tjentic](https://github.com/tjent
 - Follow the accepted [file layout](https://github.com/tjentic/tjentic/blob/main/designs/anywhere/design.md#6-file-layout). Give a feature its own file or folder, with the code every agent shares flat in it, and add `claude.rs` or `codex.rs` there only for what that agent does differently.
 - Put what is about one agent as a whole, such as starting it or speaking its protocol, in `agents/<agent>/`, and what only one terminal or app does in its own file in `terminal/` or `app/`.
 - Keep a file in `cli/` to reading its arguments and printing the result. Its work goes in the library, beside what it works on, and takes plain values.
-- Make each rule TJ holds sessions to a gate: a key of the `[gates]` table, and a file of that name in `gates/` that gives what breaks the rule to `Mode::hold`. Ask it on every route to the step, instead of writing a check into one command.
+- Make each rule TJ holds sessions to a gate: a table under its feature, such as `[gates.items.ownership]`, and the file of that name, `gates/items/ownership.rs`, which gives what breaks the rule to `Mode::hold`. Ask it on every route to the step, instead of writing a check into one command.
 
 Until the rest of this layout lands ([#592](https://github.com/tjentic/tjentic/issues/592), being built in [#749](https://github.com/tjentic/tjentic/pull/749)):
 
