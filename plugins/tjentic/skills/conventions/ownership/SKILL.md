@@ -1,6 +1,8 @@
 ---
 name: ownership
 description: Use when pushing to, editing, commenting on, rebasing, merging, closing, deleting or taking over a branch, pull request, design or issue this session didn't start, fixing a fault that blocks your work, closing a tab or ending a process.
+metadata:
+  covers-commands: ["git push", "gh pr merge", "gh pr close", "gh issue close", "git branch -D"]
 ---
 
 # Work another session owns

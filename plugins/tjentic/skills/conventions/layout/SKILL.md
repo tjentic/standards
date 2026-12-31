@@ -1,6 +1,8 @@
 ---
 name: layout
 description: Use when designing, writing, moving or reviewing Rust code in tjentic/tjentic, such as a new file, module or command, a match on Client, or anything that differs between agents such as Claude and Codex, terminals or apps, to put it in its place.
+metadata:
+  covers-files: ["src/**/*.rs"]
 ---
 
 # Layout of tjentic/tjentic
