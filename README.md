@@ -78,7 +78,7 @@ moves = [
 
 Codex reads the repository's [plugin selection](https://github.com/tjentic/tjentic/blob/main/docs/project-standards/README.md#what-a-session-loads) only in a trusted folder. This applies whether you start Codex directly or through TJentic.
 
-**Without TJentic**, run `claude` or `codex` in a repository with `tjentic@tommystandards` installed and selected. See the [marketplace installation guide](https://github.com/tommystandards/marketplace#install-a-plugin) for the client commands. Codex needs the plugin's dependencies installed separately, `design@tommystandards` and `dev@tommystandards`.
+**Without TJentic**, run `claude` or `codex` in a repository with `tjentic@tommystandards` installed and selected. See the [marketplace installation guide](https://github.com/tommystandards/marketplace#install-a-plugin) for the client commands. Codex needs the plugin's dependencies installed separately, `agent@tommystandards`, `design@tommystandards` and `dev@tommystandards`.
 
 **With TJentic**, the runtime for coding agents, [install its `tj` command](https://github.com/tjentic/tjentic/blob/main/docs/sessions/README.md#install-tjentic).
 
