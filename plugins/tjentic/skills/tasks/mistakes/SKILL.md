@@ -2,9 +2,9 @@
 name: mistakes
 description: Use when handling a mistake an agent working on TJentic made, one you find or the user raises, such as "this can never happen again", "why did you do that?" or another complaint, to find whether TJ, a skill or a misunderstanding of TJentic caused it.
 metadata:
-  covers-phrases: ["why did", "why didn't", "never happen again", "you broke"]
+  covers-phrases: ["why did you", "why didn't you", "why did the agent", "why didn't the agent", "why did nobody", "why did no one", "never happen again", "you broke"]
   loads-on: {say: "Why did you delete that?"}
-  not-on: {say: Delete that}
+  not-on: {say: "Why did we choose SQLite?"}
 ---
 
 # Mistakes in TJentic development
