@@ -3,6 +3,8 @@ name: handoffs
 description: Use when handing work to another session with `tj handoff`, `tj fork`, or a `lane` or `create_item` call that opens a tab, or planning or ordering work for several sessions, to decide whether each starts now, on another branch or later.
 metadata:
   covers-commands: ["tj handoff", "tj fork"]
+  loads-on: {run: "tj handoff \"Fix exports\" --title exports"}
+  not-on: {run: tj item list}
 ---
 
 # Handoffs

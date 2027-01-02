@@ -1,6 +1,11 @@
 ---
 name: legacy
 description: Use when porting, rebuilding or reviewing anything TJ Agents did, reading or copying its code, or meeting a TJ Agents command, skill, rule, path or setting, such as .agents/repository.json, in a TJentic repository.
+metadata:
+  covers-files: [".agents/**"]
+  covers-phrases: ["tj agents"]
+  loads-on: {say: Port this from TJ Agents}
+  not-on: {say: Port this from Python}
 ---
 
 # TJ Agents code
