@@ -108,6 +108,7 @@ Any repository can use TJentic to load its chosen standards. The `tjentic` plugi
 | --- | --- |
 | [`tjentic:overview`](plugins/tjentic/skills/conventions/overview/SKILL.md) | Convention, always on under TJ: what TJentic is, who owns what and what it never does |
 | [`tjentic:concepts`](plugins/tjentic/skills/conventions/concepts/SKILL.md) | Convention, always on under TJ: what a session, work item, handoff, check, priority, lane and plugin loading are, and how they fit together |
+| [`tjentic:handoffs`](plugins/tjentic/skills/conventions/handoffs/SKILL.md) | Convention: whether work handed to another session starts now, on top of another branch or later |
 | [`tjentic:decisions`](plugins/tjentic/skills/conventions/decisions/SKILL.md) | Convention: finding Tommy's decisions about TJentic, keeping to them and recording new ones |
 | [`tjentic:ownership`](plugins/tjentic/skills/conventions/ownership/SKILL.md) | Convention: leaving alone the branches, pull requests, designs, tabs and processes another session owns |
 | [`tjentic:placement`](plugins/tjentic/skills/conventions/placement/SKILL.md) | Convention: whether a feature, rule, skill, fix or note goes in TJ's code, CI, this plugin or another publisher |
