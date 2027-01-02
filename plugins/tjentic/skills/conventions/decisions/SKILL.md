@@ -1,6 +1,8 @@
 ---
 name: decisions
 description: Use when designing or changing how TJentic works, acting on a review finding, brief or plan that would undo something already decided, asking Tommy to decide something, or writing down that he decided or said something.
+metadata:
+  covers-files: ["designs/**/*.md", "plugins/tjentic/skills/*/*/SKILL.md"]
 ---
 
 # Tommy's decisions

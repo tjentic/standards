@@ -1,6 +1,9 @@
 ---
 name: upgrades
 description: Use when updating Claude Code or Codex, hearing of a new version, moving clients.toml or reviewing its bump, reading release notes, or finding that a client now does something TJ works around, to tell the user which gaps and workarounds TJ can drop.
+metadata:
+  covers-files: ["clients.toml"]
+  covers-commands: ["claude update", "claude install", "codex update"]
 ---
 
 # Client upgrades
