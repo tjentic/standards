@@ -3,6 +3,8 @@ name: placement
 description: Use when proposing, adding, moving or reviewing a feature, rule, skill, check, fix or note, or when the user says agents must always or never do something, to decide whether it belongs in TJ's code, CI, a skill or another publisher.
 metadata:
   covers-files: ["plugins/*/skills/*/*/SKILL.md", "**/AGENTS.md", "**/CLAUDE.md"]
+  loads-on: {write: AGENTS.md}
+  not-on: {write: README.md}
 ---
 
 # Placement

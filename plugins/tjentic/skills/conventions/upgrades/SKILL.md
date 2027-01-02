@@ -4,6 +4,8 @@ description: Use when updating Claude Code or Codex, hearing of a new version, m
 metadata:
   covers-files: ["clients.toml"]
   covers-commands: ["claude update", "claude install", "codex update"]
+  loads-on: {write: clients.toml}
+  not-on: {write: Cargo.toml}
 ---
 
 # Client upgrades
